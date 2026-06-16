@@ -1,0 +1,265 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background-color: #0d0f14;
+  color: #e8eaf0;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 16px;
+}
+
+/* App container */
+.app {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.header__label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: #5b9cf6;
+  text-transform: uppercase;
+}
+
+.header__title {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+/* Selector section */
+.selector {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.selector__label {
+  font-size: 12px;
+  color: #7a7f96;
+  text-transform: uppercase;
+}
+
+.selector__row {
+  display: flex;
+  gap: 12px;
+}
+
+
+/* Button */
+.selector__btn {
+  background-color: #5b9cf6;
+  color: #0d0f14;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 22px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.selector__btn:hover {
+  background-color: #7bb3f8;
+}
+
+
+/* Loading spinner */
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #7a7f96;
+  font-size: 14px;
+}
+
+/* Error message */
+.error {
+  background-color: #2a1a1a;
+  border: 1px solid #7f2c2c;
+  border-radius: 10px;
+  padding: 16px 20px;
+  color: #f87171;
+  font-size: 14px;
+}
+
+/* Result card */
+.result {
+  background-color: #181b24;
+  border: 1px solid #2a2e3d;
+  border-radius: 18px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+
+/* Location */
+.result__location {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.result__city {
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.result__country {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: #5b9cf6;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* icon + temperature */
+.result__main {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.result__icon {
+  width: 80px;
+  height: 80px;
+}
+
+.result__temp-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.result__temp {
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.result__unit {
+  font-size: 28px;
+  font-weight: 300;
+  color: #7a7f96;
+  padding-top: 8px;
+}
+
+/* Condition text */
+.result__condition {
+  font-size: 18px;
+  font-weight: 400;
+  color: #b0b5cc;
+  text-transform: capitalize;
+}
+
+/* Detail cards row */
+.result__details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.detail-card {
+  background-color: #0d0f14;
+  border-radius: 12px;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.detail-card__label {
+  font-size: 10px;
+  color: #5b9cf6;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.detail-card__value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #e8eaf0;
+}
+
+/* Search input */
+.selector__input {
+  flex: 1;
+  background-color: #181b24;
+  color: #e8eaf0;
+  border: 1px solid #2a2e3d;
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  outline: none;
+}
+
+.selector__input::placeholder {
+  color: #4a4f66;
+}
+
+.selector__input:focus {
+  border-color: #5b9cf6;
+}
+
+/* Quick picks */
+.quick-picks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.quick-picks__label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: #4a4f66;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.quick-btn {
+  background-color: #181b24;
+  color: #b0b5cc;
+  border: 1px solid #2a2e3d;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.quick-btn:hover {
+  background-color: #5b9cf6;
+  color: #0d0f14;
+  border-color: #5b9cf6;
+}
+
+/* hide */
+.hidden {
+  display: none !important;
+}

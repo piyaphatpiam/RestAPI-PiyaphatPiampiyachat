@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="app">
+      <header class="header">
+        <span class="header__label">TODAY'S VIBE</span>
+        <h1 class="header__title">How's the weather today?☀️</h1>
+      </header>
+
+      <!-- City selector -->
+      <section class="selector">
+        <label class="selector__label" for="cityInput">Search any city</label>
+        <div class="selector__row">
+          <input
+            id="cityInput"
+            class="selector__input"
+            type="text"
+            placeholder="e.g. Paris, Seoul, Dubai…"
+            autocomplete="off"
+          />
+          <button id="fetchBtn" class="selector__btn">Search</button>
+        </div>
+
+        <!-- Quick Picks -->
+        <div class="quick-picks">
+          <span class="quick-picks__label">Quick pick →</span>
+          <button class="quick-btn" data-city="Bangkok">🇹🇭 Bangkok</button>
+          <button class="quick-btn" data-city="Tokyo">🇯🇵 Tokyo</button>
+          <button class="quick-btn" data-city="London">🇬🇧 London</button>
+          <button class="quick-btn" data-city="New York">🇺🇸 New York</button>
+          <button class="quick-btn" data-city="Paris">🇫🇷 Paris</button>
+          <button class="quick-btn" data-city="Seoul">🇰🇷 Seoul</button>
+        </div>
+      </section>
+
+      <!-- Loading -->
+      <div id="loading" class="loading hidden">
+        <div class="loading__spinner"></div>
+        <span>Fetching weather…</span>
+      </div>
+
+      <!-- Error -->
+      <div id="error" class="error hidden">
+        <span id="errorMsg"></span>
+      </div>
+
+      <!-- Result -->
+      <section id="result" class="result hidden">
+        <div class="result__location">
+          <h2 id="cityName" class="result__city"></h2>
+          <span id="countryName" class="result__country"></span>
+        </div>
+        <div class="result__main">
+          <img id="weatherIcon" class="result__icon" src="" alt="weather icon" />
+          <div class="result__temp-block">
+            <span id="tempC" class="result__temp"></span>
+            <span class="result__unit">°C</span>
+          </div>
+        </div>
+        <p id="conditionText" class="result__condition"></p>
+        <div class="result__details">
+            <div class="detail-card">
+                <span class="detail-card__label">Feels like</span>
+                <span id="feelsLike" class="detail-card__value"></span>
+            </div>
+            <div class="detail-card">
+                <span class="detail-card__label">Humidity</span>
+                <span id="humidity" class="detail-card__value"></span>
+            </div>
+            <div class="detail-card">
+                <span class="detail-card__label">Wind</span>
+                <span id="wind" class="detail-card__value"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
